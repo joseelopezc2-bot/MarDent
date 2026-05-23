@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarDent - Clínica Dental</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --color-principal: #B07970;
+            --color-secundario: #FFDAD1;
+            --color-oscuro: #4A3531;
+            --color-blanco: #FFFFFF;
+            --color-fondo-suave: #FFF5F3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--color-fondo-suave);
+            color: var(--color-oscuro);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVBAR / ENCABEZADO --- */
+        header {
+            background-color: var(--color-blanco);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(176, 121, 112, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container img {
+            max-height: 80px;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container img:hover {
+            transform: scale(1.05);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--color-secundario) 0%, var(--color-blanco) 100%);
+            padding: 100px 5% 80px 5%;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            background-color: var(--color-principal);
+            color: var(--color-blanco);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(176, 121, 112, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--color-oscuro);
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            line-height: 1.6;
+            color: #614844;
+        }
+
+        /* --- BOTÓN INTERACTIVO PRINCIPAL --- */
+        .btn-promo {
+            background-color: var(--color-principal);
+            color: var(--color-blanco);
+            padding: 20px 40px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(176, 121, 112, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-promo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(176, 121, 112, 0.6);
+            background-color: #9c655d;
+        }
+
+        .btn-promo i {
+            font-size: 1.3rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* --- SERVICIOS --- */
+        .servicios-section {
+            padding: 100px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 60px;
+            position: relative;
+            color: var(--color-oscuro);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background-color: var(--color-principal);
+            margin: 15px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .grid-servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .card-servicio {
+            background-color: var(--color-blanco);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(176, 121, 112, 0.1);
+        }
+
+        .card-servicio:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(176, 121, 112, 0.15);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card-servicio:hover .img-container img {
+            transform: scale(1.1);
+        }
+
+        .card-info {
+            padding: 30px;
+        }
+
+        .card-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--color-oscuro);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-info h3 i {
+            color: var(--color-principal);
+        }
+
+        .card-info p {
+            color: #7d625e;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* --- CALL TO ACTION FINAL --- */
+        .cta-final {
+            background-color: var(--color-secundario);
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .cta-final h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--color-oscuro);
+            color: var(--color-blanco);
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- RESPONSIVO --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .btn-promo { padding: 15px 30px; font-size: 1rem; }
+            .section-title { font-size: 1.8rem; }
+        }
+
+        /* Estilos personalizados para la ventana emergente interactiva */
+        .popup-title {
+            color: var(--color-oscuro) !important;
+            font-family: 'Poppins', sans-serif !important;
+            font-weight: 700;
+        }
+        .popup-content {
+            font-family: 'Poppins', sans-serif !important;
+            color: #555;
+            text-align: left !important;
+        }
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            margin: 10px 0;
+            background-color: var(--color-fondo-suave);
+            border-radius: 10px;
+            color: var(--color-principal) !important;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .contact-link:hover {
+            background-color: var(--color-secundario);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="MarDent Clínica Dental Logo">
+        </div>
+    </header>
+
+    <section class="hero">
+        <span class="badge" data-aos="fade-down">¡Próxima Inauguración!</span>
+        <h1 data-aos="fade-up" data-aos-delay="200">¡Nueva Clínica Dental en la Zona 1 de Mixco!</h1>
+        <p data-aos="fade-up" data-aos-delay="400">
+            ¡Abrimos las puertas de <strong>Clínica Dental MarDent</strong>! Un espacio moderno, cómodo y diseñado para cuidar la salud bucal de toda tu familia. Cuidamos de tu sonrisa, inspiramos confianza.
+        </p>
+        <div data-aos="zoom-in" data-aos-delay="600">
+            <button class="btn-promo" onclick="abrirModalInfo()">
+                <i class="fa-solid fa-star"></i> ¡PROMO DE APERTURA! RECLAMAR AQUÍ
+            </button>
+        </div>
+    </section>
+
+    <section class="servicios-section">
+        <h2 class="section-title" data-aos="fade-up">Nuestras Especialidades</h2>
+        
+        <div class="grid-servicios">
+            
+            <div class="card-servicio" data-aos="fade-up" data-aos-delay="100">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=600" alt="Odontología General">
+                </div>
+                <div class="card-info">
+                    <h3><i class="fa-solid fa-tooth"></i> Odontología General</h3>
+                    <p>Limpiezas profundas y tratamientos preventivos esenciales para mantener tus dientes sanos y fuertes todos los días.</p>
+                </div>
+            </div>
+
+            <div class="card-servicio" data-aos="fade-up" data-aos-delay="200">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=600" alt="Estética Dental">
+                </div>
+                <div class="card-info">
+                    <h3><i class="fa-solid fa-sparkles"></i> Estética Dental</h3>
+                    <p>Diseño de sonrisa personalizado y blanqueamientos avanzados para devolverle el brillo natural y la confianza a tu rostro.</p>
+                </div>
+            </div>
+
+            <div class="card-servicio" data-aos="fade-up" data-aos-delay="300">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=600" alt="Prótesis Dentales">
+                </div>
+                <div class="card-info">
+                    <h3><i class="fa-solid fa-teeth-open"></i> Prótesis Dentales</h3>
+                    <p>Devuelve la función masticatoria y la estética completa a tu boca con prótesis de alta calidad, cómodas y duraderas.</p>
+                </div>
+            </div>
+
+            <div class="card-servicio" data-aos="fade-up" data-aos-delay="100">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600" alt="Odontopediatría">
+                </div>
+                <div class="card-info">
+                    <h3><i class="fa-solid fa-child"></i> Odontopediatría</h3>
+                    <p>Atención especializada con la mayor paciencia, dulzura y amor para los más pequeños de casa en un ambiente divertido.</p>
+                </div>
+            </div>
+
+            <div class="card-servicio" data-aos="fade-up" data-aos-delay="200">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?auto=format&fit=crop&q=80&w=600" alt="Tecnología Digital">
+                </div>
+                <div class="card-info">
+                    <h3><i class="fa-solid fa-laptop-medical"></i> Diagnóstico Digital</h3>
+                    <p>Evaluaciones ultra precisas gracias a nuestro equipamiento con tecnología digital de última generación.</p>
+                </div>
+            </div>
+
+            <div class="card-servicio" data-aos="fade-up" data-aos-delay="300">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=600" alt="Cirugía de Terceros Molares">
+                </div>
+                <div class="card-info">
+                    <h3><i class="fa-solid fa-kit-medical"></i> Cirugía de Terceros Molares</h3>
+                    <p>Procedimientos quirúrgicos seguros y cómodos para la extracción de cordales, guiados por expertos calificados.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="cta-final">
+        <h2 data-aos="zoom-in">¿Listo para lucir tu mejor sonrisa?</h2>
+        <p style="margin-bottom: 25px;">Desde los más pequeños de casa hasta los abuelitos, en MarDent contamos con especialistas listos para atenderte.</p>
+        <button class="btn-promo" onclick="abrirModalInfo()" data-aos="fade-up">
+            <i class="fa-regular fa-calendar-check"></i> Reservar Precio de Inauguración
+        </button>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Clínica Dental MarDent. Cuidamos de tu sonrisa, inspiramos confianza.</p>
+    </footer>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // Inicializar las animaciones de pantalla
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Función interactiva del botón de Promoción
+        function abrirModalInfo() {
+            Swal.fire({
+                title: '¡PROMO DE APERTURA AGENDADA!',
+                html: `
+                    <div class="popup-content">
+                        <p style="margin-bottom: 15px; font-size: 1.05rem;">Agenda tu cita de diagnóstico esta semana y obtén un <strong>precio especial de inauguración</strong> en tu limpieza dental.</p>
+                        
+                        <p style="margin-top: 15px; font-weight: bold; color: #B07970;"><i class="fa-solid fa-location-dot"></i> Ubicación:</p>
+                        <p style="margin-bottom: 15px;">¡Estamos ubicados en el corazón de la Zona 1 de Mixco! En <strong>Mixco Mall, local 304, tercer nivel</strong>.</p>
+                        
+                        <p style="font-weight: bold; color: #B07970;"><i class="fa-solid fa-phone"></i> Haz clic en un número para llamarnos o escribirnos:</p>
+                        <a href="tel:+50250165142" class="contact-link"><i class="fa-solid fa-mobile-screen-button"></i> Cel: 5016-5142</a>
+                        <a href="tel:+50235581659" class="contact-link"><i class="fa-solid fa-mobile-screen-button"></i> Cel: 3558-1659</a>
+                    </div>
+                `,
+                icon: 'success',
+                confirmButtonText: 'Entendido, gracias',
+                confirmButtonColor: '#B07970',
+                customClass: {
+                    title: 'popup-title'
+                },
+                showClass: {
+                    popup: 'animate__animated animate__zoomIn'
+                },
+                hideClass: {
+                    popup: 'animate__animated animate__fadeOut'
+                }
+            });
+        }
+    </script>
+</body>
+</html>
